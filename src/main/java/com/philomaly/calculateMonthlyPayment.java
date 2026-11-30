@@ -11,12 +11,16 @@ public class calculateMonthlyPayment {
         int loanTerm, double apr) {
         apr = (apr / 100);
         numberOfPayments = loanTerm * 12;
-        double monthlyInterestRate = apr / 12;
-        loanAmount = vehiclePrice - downPayment;
-        monthlyPayment = (loanAmount) * monthlyInterestRate * 
-        ((Math.pow((1 + monthlyInterestRate), numberOfPayments)) / 
-            (Math.pow((1 + monthlyInterestRate),(numberOfPayments)) - 1));
-        return monthlyPayment;
+        if(apr == 0.0) {
+            return (vehiclePrice - downPayment) / numberOfPayments;
+        } else {
+            double monthlyInterestRate = apr / 12;
+            loanAmount = vehiclePrice - downPayment;
+            monthlyPayment = (loanAmount) * monthlyInterestRate * 
+            ((Math.pow((1 + monthlyInterestRate), numberOfPayments)) / 
+                (Math.pow((1 + monthlyInterestRate),(numberOfPayments)) - 1));
+            return monthlyPayment;
+        }// end if-else statements
         }// end calcMonthly() method
 
 }
